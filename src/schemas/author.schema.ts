@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const createAuthorSchema = z.object({
-  name: z.string().min(1, "title is required"),
+  name: z.string().min(1, "name is required"),
   bio: z.string().min(1, "bio is required"),
   country: z.string().min(1, "country is required"),
 });
