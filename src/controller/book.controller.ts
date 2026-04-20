@@ -1,8 +1,13 @@
 import { Request, Response } from "express";
-import { bookIdParamSchema, createBookSchema } from "../schemas/book.schema.js";
+import {
+  bookByAuthorParamSchema,
+  bookIdParamSchema,
+  createBookSchema,
+} from "../schemas/book.schema.js";
 import {
   bookAllService,
   bookIdService,
+  booksByAuthorIdService,
   createBookService,
 } from "../service/books.service.js";
 import { APIResponse } from "../types/api.js";
@@ -29,7 +34,7 @@ export const getBookById = (
     const response: APIResponse = {
       status: "failed",
       message: "Invalid book id",
-      data: null,
+      data: undefined,
     };
 
     return res.status(400).json(response);
@@ -48,6 +53,35 @@ export const getBookById = (
   return res.status(code).json(response);
 };
 
+export const getBooksByAuthorId = (
+  req: Request<{ author_id: number }>,
+  res: Response<APIResponse>,
+) => {
+  const parsedParams = bookByAuthorParamSchema.safeParse(req.params);
+
+  if (!parsedParams.success) {
+    const response: APIResponse = {
+      status: "failed",
+      message: "Invalid author id",
+      data: undefined,
+    };
+
+    return res.status(400).json(response);
+  }
+
+  const { author_id } = parsedParams.data;
+
+  const { ok, code, message, data } = booksByAuthorIdService(author_id);
+
+  const response: APIResponse = {
+    status: ok ? "success" : "failed",
+    message: message,
+    data: data,
+  };
+
+  return res.status(code).json(response);
+};
+
 export const createBook = (req: Request, res: Response<APIResponse>) => {
   const parsedBody = createBookSchema.safeParse(req.body);
 
@@ -55,15 +89,20 @@ export const createBook = (req: Request, res: Response<APIResponse>) => {
     const response: APIResponse = {
       status: "failed",
       message: "Invalid request body",
-      data: null,
+      data: undefined,
     };
 
     return res.status(400).json(response);
   }
 
-  const { title, author } = parsedBody.data;
+  const { title, author_id } = parsedBody.data;
 
-  const { ok, code, message, data: newBook } = createBookService(title, author);
+  const {
+    ok,
+    code,
+    message,
+    data: newBook,
+  } = createBookService(title, author_id);
 
   const response: APIResponse = {
     status: ok ? "success" : "failed",
