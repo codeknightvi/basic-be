@@ -35,7 +35,7 @@ export const getAuthorById = (
     const response: APIResponse = {
       status: "failed",
       message: "Invalid author id",
-      data: null,
+      data: undefined,
     };
 
     return res.status(400).json(response);
@@ -64,7 +64,7 @@ export const getAuthorByCountry = (
     const response: APIResponse = {
       status: "failed",
       message: "Invalid country",
-      data: null,
+      data: undefined,
     };
 
     return res.status(400).json(response);
@@ -90,20 +90,23 @@ export const createAuthor = (req: Request, res: Response<APIResponse>) => {
     const response: APIResponse = {
       status: "failed",
       message: "Invalid request body",
-      data: null,
+      data: undefined,
     };
 
     return res.status(400).json(response);
   }
 
   const { name, bio, country } = parsedBody.data;
+  const normalizedName = name.trim();
+  const normalizedBio = bio.trim();
+  const normalizedCountry = country.trim().toUpperCase();
 
   const {
     ok,
     code,
     message,
     data: newAuthor,
-  } = createAuthorService(name, bio, country);
+  } = createAuthorService(normalizedName, normalizedBio, normalizedCountry);
 
   const response: APIResponse = {
     status: ok ? "success" : "failed",

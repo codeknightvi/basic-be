@@ -13,7 +13,9 @@ export const authorAllService = (): ServiceResult<Author[]> => {
   };
 };
 
-export const authorIdService = (id: number): ServiceResult<Author | null> => {
+export const authorIdService = (
+  id: number,
+): ServiceResult<Author | undefined> => {
   const author = authorRepository.findById(id);
 
   if (!author)
@@ -21,7 +23,7 @@ export const authorIdService = (id: number): ServiceResult<Author | null> => {
       ok: false,
       code: 404,
       message: "Author not found",
-      data: null,
+      data: undefined,
     };
 
   return {
@@ -34,7 +36,7 @@ export const authorIdService = (id: number): ServiceResult<Author | null> => {
 
 export const authorCountryService = (
   country: string,
-): ServiceResult<Author[] | null> => {
+): ServiceResult<Author[] | undefined> => {
   const authors = authorRepository.findByCountry(country);
 
   if (authors?.length === 0)
@@ -42,7 +44,7 @@ export const authorCountryService = (
       ok: false,
       code: 404,
       message: `No authors found from this country`,
-      data: null,
+      data: undefined,
     };
 
   return {
@@ -57,26 +59,22 @@ export const createAuthorService = (
   name: string,
   bio: string,
   country: string,
-): ServiceResult<Author | null> => {
-  const normalizedName = name.trim();
-  const normalizedBio = bio.trim();
-  const normalizedCountry = country.trim().toUpperCase();
-
-  const existingAuthor = authorRepository.findByName(normalizedName);
+): ServiceResult<Author | undefined> => {
+  const existingAuthor = authorRepository.findByName(name);
 
   if (existingAuthor) {
     return {
       ok: false,
       code: 400,
       message: "Author already exists",
-      data: null,
+      data: undefined,
     };
   }
 
   const newAuthor = authorRepository.create({
-    name: normalizedName,
-    bio: normalizedBio,
-    country: normalizedCountry,
+    name,
+    bio,
+    country,
   });
 
   return {

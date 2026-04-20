@@ -8,5 +8,5 @@ export type ServiceResult<T> = {
   ok: boolean;
   code: number;
   message: string;
-  data: T | null;
+  data: T | undefined;
 };

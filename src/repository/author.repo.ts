@@ -6,16 +6,16 @@ export class AuthorRepository {
     return authors;
   }
 
-  findById(id: number): Author | null {
-    return authors.find((b) => b.id === id) ?? null;
+  findById(id: number): Author | undefined {
+    return authors.find((b) => b.id === id) ?? undefined;
   }
 
-  findByName(name: string): Author | null {
+  findByName(name: string): Author | undefined {
     const normalizedName = name.trim().toLowerCase();
 
     return (
       authors.find((a) => a.name.trim().toLowerCase() === normalizedName) ??
-      null
+      undefined
     );
   }
 

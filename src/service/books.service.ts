@@ -22,7 +22,7 @@ export const bookIdService = (id: number): ServiceResult<Book> => {
       ok: false,
       code: 404,
       message: `Book not found`,
-      data: null,
+      data: undefined,
     };
 
   return {
@@ -43,7 +43,7 @@ export const booksByAuthorIdService = (
       ok: false,
       code: 404,
       message: `The author not found`,
-      data: null,
+      data: undefined,
     };
 
   const books = bookRepository.findBooksByAuthorId(author_id);
@@ -75,7 +75,7 @@ export const createBookService = (
       ok: false,
       code: 404,
       message: `The author not found`,
-      data: null,
+      data: undefined,
     };
 
   const existingBook = bookRepository.findByTitle(title);
@@ -85,7 +85,7 @@ export const createBookService = (
       ok: false,
       code: 400,
       message: `Book title: ${existingBook.title} already exists`,
-      data: null,
+      data: undefined,
     };
 
   const newBook = bookRepository.create({ title, author_id });

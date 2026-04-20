@@ -34,7 +34,7 @@ export const getBookById = (
     const response: APIResponse = {
       status: "failed",
       message: "Invalid book id",
-      data: null,
+      data: undefined,
     };
 
     return res.status(400).json(response);
@@ -63,7 +63,7 @@ export const getBooksByAuthorId = (
     const response: APIResponse = {
       status: "failed",
       message: "Invalid author id",
-      data: null,
+      data: undefined,
     };
 
     return res.status(400).json(response);
@@ -89,7 +89,7 @@ export const createBook = (req: Request, res: Response<APIResponse>) => {
     const response: APIResponse = {
       status: "failed",
       message: "Invalid request body",
-      data: null,
+      data: undefined,
     };
 
     return res.status(400).json(response);
